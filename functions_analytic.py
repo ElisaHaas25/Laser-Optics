@@ -182,3 +182,85 @@ def packed_circle_constN(N, R_small, f):
         n += angular_steps
         
     return x_points, y_points, r
+
+# function returns packed circle aperture similar to packed_circle_constN, only that they are distributed in a different fashion: 
+# The input is an array containing the number of cirles per ring N_i, which are then distributed along each ring
+# the distance of the rings to each other is 2*R_small*f, where R_small is the radius of the small circles  
+# returns the x and y coordinates of the centers of the circles, as well as the radius of the outermost ring
+  
+
+def packed_circle_constN_v2(N_i, R_small, f):
+
+    center_x, center_y = 0, 0
+
+    x_points = [center_x]
+    y_points = [center_y]
+
+    r_step = 1 # indicates current ring number, starting with 1, which is the first ring around the center circle
+
+    for i in range(len(N_i)):
+
+        N = N_i[i]
+
+        r = r_step * 2* R_small * f 
+
+        for j in range(N):
+
+            angle = j * (360 / N)  # Calculate the angle for each circle
+
+            x = center_x + r * np.cos(np.radians(angle))
+            y = center_y + r * np.sin(np.radians(angle))
+
+            x_points.append(x)
+            y_points.append(y)
+
+        r_step += 1
+
+    return np.array(x_points), np.array(y_points), r
+
+# function returns packed circle aperture similar to packed_circle_constN, only that they are distributed in a different fashion: 
+# N circles are distributed randomly within the large rircle of radius R_large such that they do not overlap
+  
+
+def packed_circle_constN_random(N, R_small, R_large):
+
+    center_x, center_y = 0, 0
+
+    #place two circles at each end of the diameter of the large circle to ensure that the baseline stays the same 
+
+    x_points = [center_x - R_large + R_small, center_x + R_large - R_small]
+    y_points = [center_y, center_y]
+    n = 2
+
+    if N < 2:
+        raise ValueError("N must be at least 2 to place two circles at the ends of the diameter and ensure the baseline is the diameter of the large circle.")
+
+    while n < N:
+
+        print('circle', n)
+
+        r = np.random.uniform(0, R_large - R_small) # random radius for the circle center, ensuring that the circle does not go beyond the large circle
+
+        angle = np.random.uniform(0, 2*np.pi)  # random angle for the circle center
+
+        x = center_x + r * np.cos(angle)
+        y = center_y + r * np.sin(angle)
+
+        # check if the new circle overlaps with any of the existing circles and if it is within large circle
+        overlap = False
+
+        #for j in range(len(x_points)):
+        #    if np.sqrt((x - x_points[j])**2 + (y - y_points[j])**2) < 2*R_small:
+        #        overlap = True
+
+        if np.any((x - np.array(x_points))**2 + (y - np.array(y_points))**2 < (2*R_small)**2):
+            overlap = True
+
+        if not overlap:
+            x_points.append(x)
+            y_points.append(y)
+            n += 1
+
+
+        
+    return np.array(x_points), np.array(y_points)
