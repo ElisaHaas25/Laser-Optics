@@ -53,7 +53,7 @@ def intensity_fraction_n_circles(theta_x, theta_y, x_circ, y_circ, wavelength, b
 # provide as float: wavelength, diameter_sail, radius of circles b
 # provide as list: x and y coordinates of centers of circles on aperture: x_circ, y_circ
 
-def func_encircled_powerfrac(distance, wavelength, diameter_sail, x_circ, y_circ, b): 
+def func_encircled_powerfrac(distance, wavelength, diameter_sail, x_circ, y_circ, b, Nint=1000): 
 
     #theta_x_inf = np.concatenate((-np.geomspace(5.,1e-10, 500),np.geomspace(1e-10, 5., 500)))*wavelength
     #theta_y_inf =  np.concatenate((-np.geomspace(5.,1e-10, 500),np.geomspace(1e-10, 5., 500)))*wavelength
@@ -68,8 +68,8 @@ def func_encircled_powerfrac(distance, wavelength, diameter_sail, x_circ, y_circ
     #                                          b = b) 
     
     
-    x = np.linspace(-diameter_sail/2, diameter_sail/2, 1000) #np.concatenate((-np.geomspace(diameter_sail/2,1e-10, 500), np.geomspace(1e-10, diameter_sail/2, 500)))#
-    y = np.linspace(-diameter_sail/2, diameter_sail/2, 1000) #np.concatenate((-np.geomspace(diameter_sail/2,1e-10, 500), np.geomspace(1e-10, diameter_sail/2, 500)))#np.linspace(-diameter_sail/2, diameter_sail/2, 1000)
+    x = np.linspace(-diameter_sail/2, diameter_sail/2, Nint) #np.concatenate((-np.geomspace(diameter_sail/2,1e-10, 500), np.geomspace(1e-10, diameter_sail/2, 500)))#
+    y = np.linspace(-diameter_sail/2, diameter_sail/2, Nint) #np.concatenate((-np.geomspace(diameter_sail/2,1e-10, 500), np.geomspace(1e-10, diameter_sail/2, 500)))#np.linspace(-diameter_sail/2, diameter_sail/2, 1000)
     
     X,Y = np.meshgrid(x,y)
 
